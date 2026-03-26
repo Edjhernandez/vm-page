@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vm-blue: #1e40af;
+  --color-vm-accent: #f97316;
+}
