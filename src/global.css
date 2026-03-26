@@ -1,6 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-vm-blue: #1e40af;
-  --color-vm-accent: #f97316;
+  /* --- names of colors --- */
+  --color-background: white;
+  --color-foreground: var(--color-slate-950);
+
+  --color-primary: #1e40af;
+  --color-primary-foreground: white;
+
+  --color-muted: var(--color-slate-100);
+  --color-muted-foreground: var(--color-slate-500);
+
+  --color-accent: #f97316;
+  --color-accent-foreground: white;
+
+  --color-destructive: var(--color-red-600);
+  --color-destructive-foreground: white;
+
+  --color-border: var(--color-slate-200);
+  --color-input: var(--color-slate-200);
+}
+
+.dark {
+  --color-background: var(--color-slate-950);
+  --color-foreground: var(--color-slate-50);
+
+  --color-primary: #3b82f6;
+
+  --color-muted: var(--color-slate-800);
+  --color-muted-foreground: var(--color-slate-400);
+
+  --color-border: var(--color-slate-800);
+  --color-input: var(--color-slate-800);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
 }
