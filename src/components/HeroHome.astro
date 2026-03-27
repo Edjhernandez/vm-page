@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import homeBG from '../assets/homeBG.jpeg';
+
+---
+
+<section class="w-full flex justify-center items-center px-4 bg-amber-600">
+  
+ 
+
+  <div class="w-1/2">
+    <div class="">
+      
+      <h1 class="font-display text-5xl font-black tracking-tighter text-foreground md:text-6xl lg:text-7xl">
+        El clima perfecto no tiene por qué <span class="text-accent">sacrificar tu estilo.</span>
+      </h1>
+      
+      <p class="max-w-2xl font-sans text-xl text-muted-foreground">
+        Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.
+      </p>
+      
+
+    </div>
+  </div> 
+
+
+
+<div class=" w-1/2">
+  <Image 
+    src={homeBG} 
+    alt="Instalación de diseño VM Inversiones"
+    class="
+      w-full h-full object-cover
+      
+     
+    "
+  />
+</div>
+
+
+
+
+
+
+
+</section>

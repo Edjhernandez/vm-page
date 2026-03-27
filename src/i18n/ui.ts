@@ -8,8 +8,10 @@ export const defaultLang: keyof typeof languages = "es";
 export const ui = {
   es: {
     "site.title": "Ingeniería en Climatización y Electricidad en Maracay",
-    "nav.servicios": "Servicios",
-    "nav.proyectos": "Proyectos",
+    "nav.home": "Inicio",
+    "nav.about": "Nosotros",
+    "nav.services": "Servicios",
+    "nav.projects": "Proyectos",
     "hero.badge": "Servicio Profesional en Maracay",
     "hero.title": "Ingeniería en Climatización e Instalaciones Eléctricas",
     "hero.sub":
@@ -17,8 +19,10 @@ export const ui = {
   },
   en: {
     "site.title": "HVAC & Electrical Engineering in Maracay",
-    "nav.servicios": "Services",
-    "nav.proyectos": "Projects",
+    "nav.home": "Home",
+    "nav.about": "About",
+    "nav.services": "Services",
+    "nav.projects": "Projects",
     "hero.badge": "Professional Service in Maracay",
     "hero.title": "HVAC & Electrical Engineering Specialists",
     "hero.sub":

@@ -1,33 +1,37 @@
 ---
-import { MapPin } from 'lucide-react';
+// src/components/FixedFooter.astro
+import { Mail, MessageCircle} from 'lucide-react';
 ---
 
-<footer class="relative border-t border-slate-200 mb-0 bottom-0 z-50 w-full  backdrop-blur-sm border-b 
+<footer class="
+  fixed bottom-4 left-1/2 -translate-x-1/2 
+  z-50 max-w-300px 
+  py-3 px-4 
 ">
-  <div class="container mx-auto px-4">
-    <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
-      <div class="text-center md:text-left">
-        <p class="text-lg font-bold tracking-tight text-foreground">
-          VM <span class="text-primary">Inversiones</span>
-        </p>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Ingeniería en Climatización y Electricidad.
-        </p>
-      </div>
+  <div class="container mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+    
+    <div class="hidden md:block">
+      <p class="text-sm font-display font-medium text-foreground/70">
+        © 2026 Hernández VM Inversiones, C.A. | <span class="text-secondary">Maracay</span>
+      </p>
+    </div>
 
-      <div class="flex items-center gap-2 px-4 py-2 bg-muted text-muted-foreground rounded-full border border-muted shadow-sm">
-        <MapPin size={16} />
-        <span class="text-xs font-bold uppercase tracking-wider">Maracay, Estado Aragua</span>
-      </div>
-
-      <div class="text-center md:text-right">
-        <p class="text-xs text-muted-foreground">
-          © 2026 VM Inversiones. Todos los derechos reservados.
-        </p>
-        <p class="mt-1 text-xs text-muted-foreground italic">
-          Calidad y confianza en cada conexión.
-        </p>
-      </div>
+    <div class="flex items-center gap-6 mx-auto md:mx-0">
+     
+      <a href="mailto:..." class="text-foreground/60 hover:text-accent transition-colors">
+        <Mail size={20} />
+      </a>
+      <a href="https://wa.me/..." class="flex items-center gap-2 bg-green-600/10 text-green-600 px-3 py-1 rounded-full text-sm font-bold hover:bg-green-600 hover:text-white transition-all">
+        <MessageCircle size={18} />
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
     </div>
   </div>
 </footer>
+
+<style>
+  /* Importante: Añadir un padding al final del body para que el footer no tape el contenido */
+  :global(body) {
+    padding-bottom: 60px; /* Ajusta esto según el alto de tu footer */
+  }
+</style>
