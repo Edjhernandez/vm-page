@@ -13,9 +13,10 @@ export const ui = {
     "nav.services": "Servicios",
     "nav.projects": "Proyectos",
     "hero.badge": "Servicio Profesional en Maracay",
-    "hero.title": "Ingeniería en Climatización e Instalaciones Eléctricas",
+    "hero.title": "El clima perfecto no tiene por qué",
+    "hero.title.span": "sacrificar tu estilo",
     "hero.sub":
-      "Soluciones eficientes con garantía técnica para hogares y empresas.",
+      " Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.",
   },
   en: {
     "site.title": "HVAC & Electrical Engineering in Maracay",
@@ -24,9 +25,10 @@ export const ui = {
     "nav.services": "Services",
     "nav.projects": "Projects",
     "hero.badge": "Professional Service in Maracay",
-    "hero.title": "HVAC & Electrical Engineering Specialists",
+    "hero.title": "Perfect climate doesn't have to",
+    "hero.title.span": "sacrifice your style",
     "hero.sub":
-      "Efficient solutions with technical warranty for homes and businesses.",
+      "High-end installations, Inverter technology solutions, and climate control that integrates into your home or project.",
   },
 } as const;
 

@@ -1,25 +1,28 @@
 ---
 import { Image } from 'astro:assets';
 import homeBG from '../assets/homeBG.jpeg';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 ---
 
-<section class="w-full flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-150px)] px-10 lg:flex-row lg:justify-end bg-amber-700">
+<section class="w-full flex flex-col items-center justify-center overflow-hidden min-h-[calc(100vh-150px)] px-10 lg:flex-row lg:justify-end">
   
  
 
   <div class="w-full h-full lg:relative lg:flex-row flex flex-col justify-end items-center ">
     
     <div class="lg:absolute lg:z-20 lg:w-80 lg:left-0 flex flex-col justify-center mb-4">
-      
-      <h1 class="font-display text-5xl font-black tracking-tighter text-foreground md:text-6xl lg:text-7xl ">
-        El clima perfecto no tiene por qué <span class="text-accent">sacrificar tu estilo.</span>
-      </h1>
-      
-      <p class="max-w-2xl font-sans text-xl text-muted-foreground">
-        Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.
-      </p>
-      
+     
+            <h1 class="font-display text-5xl font-black tracking-tighter text-foreground md:text-6xl lg:text-7xl ">
+              {t("hero.title")} <span class="text-accent">{t("hero.title.span")}</span>
+            </h1>
+            <p class="max-w-2xl font-sans text-xl text-muted-foreground mt-2.5">
+              {t("hero.sub")}
+            </p>
+          
+        
     
     </div>
    
