@@ -19,6 +19,7 @@ export const ui = {
       "Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.",
     "heroHome.altMainImage": "Imagen principal de la sección de inicio",
     "languagePicker.ariaLabel": "Cambiar idioma",
+    "themeToggle.ariaLabel": "Cambiar tema",
   },
   en: {
     "site.title": "HVAC & Electrical Engineering in Maracay",
@@ -33,6 +34,7 @@ export const ui = {
       "High-end installations, Inverter technology solutions, and climate control that integrates into your home or project.",
     "heroHome.altMainImage": "Main image of the home section",
     "languagePicker.ariaLabel": "Change language",
+    "themeToggle.ariaLabel": "Toggle theme",
   },
 } as const;
 

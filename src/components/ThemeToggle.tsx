@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useTranslations } from "../i18n/utils";
 
 export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState("light");
+  const t = useTranslations("es");
 
   useEffect(() => {
     setMounted(true);
@@ -33,6 +35,8 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="p-2 rounded-full hover:bg-muted hover:border-border transition-colors"
+      type="button"
+      aria-label={t("themeToggle.ariaLabel")}
     >
       {theme === "dark" ? (
         <Sun className="h-5 w-5 text-accent" />
