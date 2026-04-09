@@ -13,10 +13,12 @@ export const ui = {
     "nav.services": "Servicios",
     "nav.projects": "Proyectos",
     "hero.badge": "Servicio Profesional en Maracay",
-    "hero.title": "El clima perfecto no tiene por qué",
-    "hero.title.span": "sacrificar tu estilo",
-    "hero.sub":
-      " Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.",
+    "heroHome.title": "El clima perfecto no tiene por qué",
+    "heroHome.title.span": "sacrificar tu estilo",
+    "heroHome.sub":
+      "Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.",
+    "heroHome.altMainImage": "Imagen principal de la sección de inicio",
+    "languagePicker.ariaLabel": "Cambiar idioma",
   },
   en: {
     "site.title": "HVAC & Electrical Engineering in Maracay",
@@ -25,10 +27,12 @@ export const ui = {
     "nav.services": "Services",
     "nav.projects": "Projects",
     "hero.badge": "Professional Service in Maracay",
-    "hero.title": "Perfect climate doesn't have to",
-    "hero.title.span": "sacrifice your style",
-    "hero.sub":
+    "heroHome.title": "Perfect climate doesn't have to",
+    "heroHome.title.span": "sacrifice your style",
+    "heroHome.sub":
       "High-end installations, Inverter technology solutions, and climate control that integrates into your home or project.",
+    "heroHome.altMainImage": "Main image of the home section",
+    "languagePicker.ariaLabel": "Change language",
   },
 } as const;
 

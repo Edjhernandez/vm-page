@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Languages } from "lucide-react";
-import { defaultLang } from "../i18n/ui";
+import { defaultLang, useTranslations } from "../i18n/ui";
 
 export default function LanguagePicker() {
   const [mounted, setMounted] = useState(false);
   const [currentLang, setCurrentLang] = useState(defaultLang);
+  const t = useTranslations(currentLang);
 
   useEffect(() => {
-    // Una vez montado en el cliente, ya es seguro leer la URL
     setMounted(true);
     const langFromPath = window.location.pathname.split("/")[1];
     setCurrentLang(langFromPath === "en" ? "en" : "es");
@@ -26,8 +26,6 @@ export default function LanguagePicker() {
     }
   };
 
-  // IMPORTANTE: El servidor y el primer render del cliente verán esto.
-  // Mantenemos la estructura pero con un contenido neutro para que coincidan.
   if (!mounted) {
     return (
       <div className="flex items-center gap-2 px-3 py-2 opacity-0">
@@ -41,10 +39,9 @@ export default function LanguagePicker() {
     <button
       onClick={handleLanguageChange}
       className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold transition-colors hover:bg-muted text-slate-600 dark:text-slate-300 border border-transparent hover:border-border"
-      aria-label="Cambiar idioma"
+      aria-label={t("languagePicker.ariaLabel")}
     >
       <Languages size={18} />
-      {/* Si estamos en ES, mostramos EN para invitar al cambio, y viceversa */}
       <span className="uppercase">{currentLang === "es" ? "EN" : "ES"}</span>
     </button>
   );
