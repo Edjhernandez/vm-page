@@ -1,54 +1,60 @@
 ---
-import '@fontsource-variable/onest';
-import '@fontsource-variable/inter';
-import '../global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import "@fontsource-variable/onest";
+import "@fontsource-variable/inter";
+import "../global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
-	title: string;
-	description?: string;
+  title: string;
+  description?: string;
 }
 
-const { title, description = "Servicios profesionales de Electricidad, Refrigeración, Aire Acondicionado y Climatización en Maracay" } = Astro.props;
+const {
+  title,
+  description = "Servicios profesionales de Electricidad, Refrigeración, Aire Acondicionado y Climatización en Maracay",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es" class="scroll-smooth font-sans antialiased">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title}</title>
-	</head>
-	<body class="bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))] max-w-300 mx-auto h-screen">
-		 
-		<Header />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body
+    class="bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))] max-w-300 mx-auto h-screen"
+  >
+    <Header />
 
-		<main>
-			<slot />
-		</main>
+    <main>
+      <slot />
+    </main>
 
-		<Footer />
+    <Footer />
+  </body>
 
-	</body>
-	
-	<script is:inline>
-  const theme = (() => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      return localStorage.getItem('theme');
+  <script is:inline>
+    const theme = (() => {
+      if (
+        typeof localStorage !== "undefined" &&
+        localStorage.getItem("theme")
+      ) {
+        return localStorage.getItem("theme");
+      }
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "light";
+    })();
+
+    if (theme === "light") {
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
     }
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
-  })();
-
-  if (theme === 'light') {
-    document.documentElement.classList.remove('dark');
-  } else {
-    document.documentElement.classList.add('dark');
-  }
-</script>
+  </script>
 </html>
