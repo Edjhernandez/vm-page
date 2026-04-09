@@ -1,38 +1,47 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useTranslations } from "../i18n/utils";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return "light";
-  });
+  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState("light");
+  const t = useTranslations("es");
 
   useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme || "light");
-  }, [theme]);
+    setMounted(true);
+    const savedTheme = document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+    setTheme(savedTheme);
+  }, []);
 
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    if (newTheme === "dark") {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
   };
+
+  if (!mounted) {
+    return <div className="h-9 w-9" />;
+  }
 
   return (
     <button
       onClick={toggleTheme}
-      className="inline-flex items-center justify-center rounded-full w-10 h-10 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      aria-label="Cambiar tema"
+      className="p-2 rounded-full hover:bg-muted hover:border-border transition-colors"
+      type="button"
+      aria-label={t("themeToggle.ariaLabel")}
     >
-      {theme === "light" ? (
-        <Moon className="h-5 w-5 text-slate-700" />
+      {theme === "dark" ? (
+        <Sun className="h-5 w-5 text-accent" />
       ) : (
-        <Sun className="h-5 w-5 text-yellow-400" />
+        <Moon className="h-5 w-5 text-muted-foreground" />
       )}
     </button>
   );

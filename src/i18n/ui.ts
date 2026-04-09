@@ -8,21 +8,33 @@ export const defaultLang: keyof typeof languages = "es";
 export const ui = {
   es: {
     "site.title": "Ingeniería en Climatización y Electricidad en Maracay",
-    "nav.servicios": "Servicios",
-    "nav.proyectos": "Proyectos",
+    "nav.home": "Inicio",
+    "nav.about": "Nosotros",
+    "nav.services": "Servicios",
+    "nav.projects": "Proyectos",
     "hero.badge": "Servicio Profesional en Maracay",
-    "hero.title": "Ingeniería en Climatización e Instalaciones Eléctricas",
-    "hero.sub":
-      "Soluciones eficientes con garantía técnica para hogares y empresas.",
+    "heroHome.title": "El clima perfecto no tiene por qué",
+    "heroHome.title.span": "sacrificar tu estilo",
+    "heroHome.sub":
+      "Instalaciones de alta gama, soluciones en tecnología Inverter y climatización que se integra a tu hogar o proyecto.",
+    "heroHome.altMainImage": "Imagen principal de la sección de inicio",
+    "languagePicker.ariaLabel": "Cambiar idioma",
+    "themeToggle.ariaLabel": "Cambiar tema",
   },
   en: {
     "site.title": "HVAC & Electrical Engineering in Maracay",
-    "nav.servicios": "Services",
-    "nav.proyectos": "Projects",
+    "nav.home": "Home",
+    "nav.about": "About",
+    "nav.services": "Services",
+    "nav.projects": "Projects",
     "hero.badge": "Professional Service in Maracay",
-    "hero.title": "HVAC & Electrical Engineering Specialists",
-    "hero.sub":
-      "Efficient solutions with technical warranty for homes and businesses.",
+    "heroHome.title": "Perfect climate doesn't have to",
+    "heroHome.title.span": "sacrifice your style",
+    "heroHome.sub":
+      "High-end installations, Inverter technology solutions, and climate control that integrates into your home or project.",
+    "heroHome.altMainImage": "Main image of the home section",
+    "languagePicker.ariaLabel": "Change language",
+    "themeToggle.ariaLabel": "Toggle theme",
   },
 } as const;
 
