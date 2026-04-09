@@ -28,7 +28,10 @@ export default function LanguagePicker() {
 
   if (!mounted) {
     return (
-      <div className="flex items-center gap-2 px-3 py-2 opacity-0">
+      <div
+        className="flex items-center gap-2 px-3 py-2 opacity-0"
+        aria-hidden="true"
+      >
         <Languages size={18} />
         <span className="uppercase">--</span>
       </div>
